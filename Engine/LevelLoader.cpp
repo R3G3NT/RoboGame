@@ -101,7 +101,7 @@ void LevelLoader::GenerateOneRandomStatus(Cell& cell) {
     cell.AddCellStatus(new_status);
 }
 
-void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level) {
+void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level, int difficulty) {
     int e = 1, f = 1;
     
     for (int y = 0; y < engine.field.GetHeight(); y++) {
@@ -132,10 +132,20 @@ void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level
                     break;
                 }
                 case 'E': {
-                    auto enemy = std::make_shared<Robot>("Enemy" + std::to_string(e), Robot::Type::Enemy, 
+                    auto enemy = std::make_shared<Robot>("Enemy" + std::to_string(e), Robot::Type::Enemy,
                         Config::EnemyHp, Config::EnemyAttack, Config::EnemyEnergy, Config::EnemySpeed);
-                    if (std::rand() % 2 == 0) enemy->AddAbility(std::make_shared<HealAbility>());
-                    else enemy->AddAbility(std::make_shared<TeleportAbility>());
+
+                    // Повышаем ранг врага до сложности текущего уровня.
+                    while (enemy->GetRank() < difficulty) {
+                        enemy->AddExp(enemy->GetExpToNextRank());
+                    }
+
+                    if (std::rand() % 2 == 0) {
+                        enemy->AddAbility(std::make_shared<HealAbility>());
+                    } else {
+                        enemy->AddAbility(std::make_shared<TeleportAbility>());
+                    }
+
                     engine.SpawnRobot(enemy, x, y);
                     e++;
                     break;

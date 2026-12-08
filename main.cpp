@@ -26,7 +26,7 @@ int main() {
         };
 
         GameEngine engine(level[0].size(), level.size());
-        LevelLoader::Load(engine, level);
+        LevelLoader::Load(engine, level, 1);
         engine.Run();
     } 
     catch (const std::exception& e) {
