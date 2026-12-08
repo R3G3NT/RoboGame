@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Curses REQUIRED)
 find_package(GTest REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
 
 # Игровая логика отдельной библиотекой
 add_library(robogame_core STATIC
@@ -19,7 +20,10 @@ add_library(robogame_core STATIC
 )
 target_include_directories(robogame_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(robogame_core PRIVATE ${CURSES_INCLUDE_DIRS})
-target_link_libraries(robogame_core PUBLIC ${CURSES_LIBRARIES})
+target_link_libraries(robogame_core PUBLIC
+    ${CURSES_LIBRARIES}
+    nlohmann_json::nlohmann_json
+)
 
 # Сама игра
 add_executable(RoboGame main.cpp)
