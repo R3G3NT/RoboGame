@@ -17,6 +17,8 @@ add_library(robogame_core STATIC
         Engine/GameEngine.cpp
         Engine/InputHandler.cpp
         Engine/LevelLoader.cpp
+        Engine/Levels/FixedLevelStrategy.cpp
+        Engine/Levels/InfiniteLevelStrategy.cpp
 )
 target_include_directories(robogame_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(robogame_core PRIVATE ${CURSES_INCLUDE_DIRS})

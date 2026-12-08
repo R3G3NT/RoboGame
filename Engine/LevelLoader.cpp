@@ -79,37 +79,26 @@ std::shared_ptr<IAbility> LevelLoader::ShowAbilitySelectionMenu() {
     }
 }
 
-void LevelLoader::GenerateRandomStatusesForCell(Cell& cell) {
-    int roll = std::rand() % 100;
-    int num_statuses_to_add = 0;
+void LevelLoader::GenerateOneRandomStatus(Cell& cell) {
+    int status_type = std::rand() % 4;
+    std::shared_ptr<IStatus> new_status = nullptr;
 
-    if (roll >= 90 && roll < 95) {
-        num_statuses_to_add = 1;
-    } else if (roll >= 99) {
-        num_statuses_to_add = 2;
+    switch (status_type) {
+        case 0:
+            new_status = std::make_shared<SlowStatus>();
+            break;
+        case 1:
+            new_status = std::make_shared<OverloadStatus>();
+            break;
+        case 2:
+            new_status = std::make_shared<BurnStatus>(2 + std::rand() % 3);
+            break;
+        case 3:
+            new_status = std::make_shared<ShieldStatus>(25);
+            break;
     }
 
-    for (int i = 0; i < num_statuses_to_add; ++i) {
-        int status_type = std::rand() % 4;
-        std::shared_ptr<IStatus> new_status = nullptr;
-
-        switch (status_type) {
-            case 0:
-                new_status = std::make_shared<SlowStatus>();
-                break;
-            case 1:
-                new_status = std::make_shared<OverloadStatus>();
-                break;
-            case 2:
-                // Горение на случайное количество ходов от 2 до 4
-                new_status = std::make_shared<BurnStatus>(2 + std::rand() % 3);
-                break;
-            case 3:
-                new_status = std::make_shared<ShieldStatus>(25);
-                break;
-        }
-        cell.AddCellStatus(new_status);
-    }
+    cell.AddCellStatus(new_status);
 }
 
 void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level) {
@@ -126,9 +115,6 @@ void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level
                     break;
                 case '~':
                     cell.SetTerrain(Cell::Terrain::Swamp);
-                    break;
-                case '.':
-                    GenerateRandomStatusesForCell(cell);
                     break;
                 case 'R': {
                     std::shared_ptr<IAbility> starting_ability = ShowAbilitySelectionMenu();
@@ -152,6 +138,15 @@ void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level
                     else enemy->AddAbility(std::make_shared<TeleportAbility>());
                     engine.SpawnRobot(enemy, x, y);
                     e++;
+                    break;
+                }
+                case 'S': {
+                    int roll = std::rand() % 100;
+                    int num_statuses = (roll < 95) ? 1 : 2;
+
+                    for (int i = 0; i < num_statuses; ++i) {
+                        GenerateOneRandomStatus(cell);
+                    }
                     break;
                 }
             }
