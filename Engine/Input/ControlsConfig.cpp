@@ -143,9 +143,6 @@ bool ControlsConfig::LoadFromFile(const std::string& file_path) {
         }
 
         key_bindings = std::move(new_bindings);
-
-        printw("\r\n\nControls loaded successfully.\n");
-        getch();
         return true;
     }
     catch (const std::exception& e) {

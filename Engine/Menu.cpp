@@ -5,7 +5,7 @@ int Menu::ShowMenu(const std::string& title, const std::vector<std::string>& opt
     int selected = 0;
 
     while (true) {
-        clear();
+        erase();
 
         // Заголовок
         attron(A_BOLD);
