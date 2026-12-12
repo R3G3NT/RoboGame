@@ -101,7 +101,12 @@ void LevelLoader::GenerateOneRandomStatus(Cell& cell) {
     cell.AddCellStatus(new_status);
 }
 
-void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level, int difficulty) {
+void LevelLoader::Load(
+    GameEngine& engine,
+    const std::vector<std::string>& level,
+    int difficulty,
+    std::shared_ptr<Robot> player
+) {
     int e = 1, f = 1;
     
     for (int y = 0; y < engine.field.GetHeight(); y++) {
@@ -117,11 +122,30 @@ void LevelLoader::Load(GameEngine& engine, const std::vector<std::string>& level
                     cell.SetTerrain(Cell::Terrain::Swamp);
                     break;
                 case 'R': {
-                    std::shared_ptr<IAbility> starting_ability = ShowAbilitySelectionMenu();
-                    erase();
-                    auto player = std::make_shared<Robot>("Optimus", Robot::Type::Player, 
-                        Config::PlayerHp, Config::PlayerAttack, Config::PlayerEnergy, Config::PlayerSpeed);
-                    player->AddAbility(starting_ability);
+                    if (player) {
+                        // Используем существующего игрока.
+                        player->ResetEnergy();
+                        player->ClearStatuses();
+                    } else {
+                        // Создаём нового игрока при первой загрузке.
+                        auto new_player = std::make_shared<Robot>(
+                            "Optimus",
+                            Robot::Type::Player,
+                            Config::PlayerHp,
+                            Config::PlayerAttack,
+                            Config::PlayerEnergy,
+                            Config::PlayerSpeed
+                        );
+
+                        std::shared_ptr<IAbility> starting_ability =
+                            ShowAbilitySelectionMenu();
+
+                        erase();
+
+                        new_player->AddAbility(starting_ability);
+                        player = new_player;
+                    }
+
                     engine.SpawnRobot(player, x, y);
                     break;
                 }

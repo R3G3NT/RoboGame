@@ -1,6 +1,10 @@
 #include "Engine/GameEngine.h"
 #include "Engine/Visualizer.h"
 #include "Engine/LevelLoader.h"
+#include "Engine/Levels/FixedLevelStrategy.h"
+#include "Engine/Levels/RandomLevelStrategy.h"
+#include "Engine/Levels/InfiniteLevelStrategy.h"
+#include "Engine/Game.h"
 #include <memory>
 #include <cstdlib>
 #include <ctime>
@@ -25,9 +29,9 @@ int main() {
             "##################################################"
         };
 
-        GameEngine engine(level[0].size(), level.size());
-        LevelLoader::Load(engine, level, 1);
-        engine.Run();
+        FixedLevelStrategy strategy({"../levels/level1.txt", "../levels/level2.txt"});
+        Game<FixedLevelStrategy> game(strategy);
+        game.Run();
     } 
     catch (const std::exception& e) {
         Visualizer::Shutdown();

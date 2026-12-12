@@ -68,6 +68,9 @@ public:
 
     const std::vector<std::shared_ptr<IStatus>>& GetStatuses() const;
 
+    void ResetEnergy();
+    void ClearStatuses();
+
 private:
     bool CheckRankUp();
 };

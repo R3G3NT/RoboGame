@@ -31,8 +31,10 @@ public:
     bool MoveRobot(int from_x, int from_y, int dx, int dy);
     void UpdateVisibility();
 
+    std::shared_ptr<Robot> GetPlayer() const;
+
     bool Step();
-    void Run();
+    bool Run();
 };
 
 #endif

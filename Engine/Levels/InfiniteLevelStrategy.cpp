@@ -39,6 +39,12 @@ void InfiniteLevelStrategy::GenerateStatusCells(LevelData& level, int count, std
     }
 }
 
+void InfiniteLevelStrategy::GenerateFriends(LevelData& level, int count, std::vector<std::pair<int, int>>& free_cells) {
+    for (int i = 0; i < count && !free_cells.empty(); i++) {
+        PlaceObject(level, 'F', free_cells);
+    }
+}
+
 bool InfiniteLevelStrategy::HasNextLevel() const {
     return true;
 }
@@ -83,8 +89,11 @@ LevelData InfiniteLevelStrategy::GetNextLevel() {
         throw std::runtime_error("Cannot place player");
     }
 
+
+    GenerateFriends(level, 1, free_cells);
+
     // Размещаем врагов.
-    int enemy_count = 2 + difficulty * 2;
+    int enemy_count = 2 + difficulty;
 
     for (int i = 0; i < enemy_count && !free_cells.empty(); i++) {
         PlaceObject(level, 'E', free_cells);

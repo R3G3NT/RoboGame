@@ -171,3 +171,11 @@ void Robot::TakeDamage(int damage) {
 const std::vector<std::shared_ptr<IStatus>>& Robot::GetStatuses() const {
     return statuses;
 }
+
+void Robot::ResetEnergy() {
+    energy = max_energy;
+}
+
+void Robot::ClearStatuses() {
+    statuses.clear();
+}

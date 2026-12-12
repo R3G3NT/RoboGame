@@ -21,6 +21,10 @@ void GameEngine::SpawnRobot(std::shared_ptr<Robot> robot, int x, int y) {
     }
 }
 
+std::shared_ptr<Robot> GameEngine::GetPlayer() const {
+    return player_ptr;
+}
+
 /**
  * @brief Перемещает робота по игровому полю в заданном направлении с учетом его скорости.
  * @return true — если робот наткнулся на другого робота и произошло взаимодействие (Interact).
@@ -382,7 +386,12 @@ bool GameEngine::Step() {
     return true;
 }
 
-void GameEngine::Run() {
+/**
+ * @brief Основной игровой цикл.
+ * @return true — победа,
+ * @return false — проигрыш.
+ */
+bool GameEngine::Run() {
     UpdateVisibility();
     Visualizer::UpdateScreen(field, current_move, player_ptr);
 
@@ -425,6 +434,10 @@ void GameEngine::Run() {
             }
 
             player_turn_ended = HandlePlayerTurn(cmd);
+
+            if (!player_ptr) {
+                break;
+            }
         }
 
         if (player_ptr) {
@@ -445,4 +458,6 @@ void GameEngine::Run() {
             break;
         }
     }
+
+    return player_ptr != nullptr;
 }

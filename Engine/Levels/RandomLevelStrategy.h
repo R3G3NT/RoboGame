@@ -15,7 +15,7 @@ private:
     int current_level = 0;
 
     int WIDTH = 30;
-    int HEIGHT = 20;
+    int HEIGHT = 12;
     int MAX_DIFFICULTY = 10;
 
     int RandomNumber(int min, int max) {
@@ -41,6 +41,12 @@ private:
 
         return true;
     }
+
+    void GenerateFriends(LevelData& level, int count, std::vector<std::pair<int, int>>& free_cells) {
+        for (int i = 0; i < count && !free_cells.empty(); i++) {
+            PlaceObject(level, 'F', free_cells);
+    }
+}
 
     void GenerateObstacles(LevelData& level, int count, std::vector<std::pair<int, int>>& free_cells) {
         for (int i = 0; i < count && !free_cells.empty(); i++) {
@@ -102,8 +108,10 @@ public:
             throw std::runtime_error("Cannot place player");
         }
 
+        GenerateFriends(level, 1, free_cells);
+
         // Размещаем врагов.
-        int enemy_count = 2 + difficulty * 2;
+        int enemy_count = 2 + difficulty;
 
         for (int i = 0; i < enemy_count && !free_cells.empty(); i++) {
             PlaceObject(level, 'E', free_cells);

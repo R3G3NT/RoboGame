@@ -16,7 +16,12 @@ private:
     static void GenerateOneRandomStatus(Cell& cell);
 
 public:
-    static void Load(GameEngine& engine, const std::vector<std::string>& level, int difficulty);
+    static void Load(
+        GameEngine& engine,
+        const std::vector<std::string>& level,
+        int difficulty,
+        std::shared_ptr<Robot> player = nullptr
+    );
 };
 
 #endif
