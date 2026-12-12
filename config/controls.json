@@ -12,5 +12,7 @@
     "TOGGLE_MODE_1": "F1",
     "TOGGLE_MODE_2": "F2",
     "TOGGLE_MODE_3": "F3",
-    "TOGGLE_MODE_4": "F4"
+    "TOGGLE_MODE_4": "F4",
+    "SAVE": "F5",
+    "LOAD": "F6"
 }

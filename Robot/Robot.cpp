@@ -5,6 +5,7 @@
 #include "IStatus.h"
 #include "Statuses.h"
 #include <algorithm>
+#include <stdexcept>
 
 Robot::Robot(std::string name, Type type, int hp, int attack, int energy, int speed)
     : name(name), type(type), hp(hp), max_hp(hp), attack_power(attack),
@@ -178,4 +179,147 @@ void Robot::ResetEnergy() {
 
 void Robot::ClearStatuses() {
     statuses.clear();
+}
+
+RobotState Robot::GetState() const {
+    RobotState state;
+
+    state.name = name;
+    state.type = static_cast<int>(type);
+
+    state.hp = hp;
+    state.max_hp = max_hp;
+    state.attack_power = attack_power;
+
+    state.speed = speed;
+    state.max_speed = max_speed;
+
+    state.energy = energy;
+    state.max_energy = max_energy;
+
+    state.exp = exp;
+    state.exp_for_next_rank = exp_for_next_rank;
+    state.rank = rank;
+
+    state.x = x;
+    state.y = y;
+
+    // Сохраняем способности
+    for (const auto& ability : abilities) {
+        state.abilities.push_back({
+            ability->GetName(),
+            ability->GetLevel()
+        });
+    }
+
+    // Сохраняем статусы
+    for (const auto& status : statuses) {
+        state.statuses.push_back({
+            status->GetName(),
+            status->GetValue()
+        });
+    }
+
+    return state;
+}
+
+void Robot::RestoreState(const RobotState& state) {
+    // Проверяем основные характеристики
+    if (state.type < 0 || state.type > 2 ||
+        state.max_hp <= 0 ||
+        state.hp < 0 || state.hp > state.max_hp ||
+        state.max_energy <= 0 ||
+        state.energy < 0 || state.energy > state.max_energy ||
+        state.attack_power < 0 ||
+        state.speed < 0 ||
+        state.max_speed < 0 ||
+        state.exp < 0 ||
+        state.exp_for_next_rank <= 0 ||
+        state.rank < 1 ||
+        state.exp >= state.exp_for_next_rank) {
+        throw std::invalid_argument("Invalid robot state");
+    }
+
+    // Временно создаём способности
+    std::vector<std::shared_ptr<IAbility>> new_abilities;
+
+    for (const auto& ability_state : state.abilities) {
+        if (ability_state.level < 1) {
+            throw std::invalid_argument("Invalid ability level");
+        }
+
+        std::shared_ptr<IAbility> ability;
+
+        if (ability_state.name == "Area Attack") {
+            ability = std::make_shared<AreaAttackAbility>();
+        }
+        else if (ability_state.name == "Ranged Attack") {
+            ability = std::make_shared<RangedAttackAbility>();
+        }
+        else if (ability_state.name == "Self Heal") {
+            ability = std::make_shared<HealAbility>();
+        }
+        else if (ability_state.name == "Teleport") {
+            ability = std::make_shared<TeleportAbility>();
+        }
+        else {
+            throw std::invalid_argument("Unknown ability");
+        }
+
+        // Восстанавливаем уровень способности
+        for (int i = 1; i < ability_state.level; i++) {
+            ability->Upgrade();
+        }
+
+        new_abilities.push_back(ability);
+    }
+
+    // Временно создаём статусы
+    std::vector<std::shared_ptr<IStatus>> new_statuses;
+
+    for (const auto& status_state : state.statuses) {
+        std::shared_ptr<IStatus> status;
+
+        if (status_state.name == "Slow" && status_state.value > 0) {
+            status = std::make_shared<SlowStatus>(status_state.value);
+        }
+        else if (status_state.name == "Overload" && status_state.value == 1) {
+            status = std::make_shared<OverloadStatus>();
+        }
+        else if (status_state.name == "Burn" && status_state.value > 0) {
+            status = std::make_shared<BurnStatus>(status_state.value);
+        }
+        else if (status_state.name == "Shield" && status_state.value > 0) {
+            status = std::make_shared<ShieldStatus>(status_state.value);
+        }
+        else {
+            throw std::invalid_argument("Invalid status");
+        }
+
+        new_statuses.push_back(status);
+    }
+
+    // Если все данные корректны, восстанавливаем робота
+    name = state.name;
+    type = static_cast<Type>(state.type);
+
+    hp = state.hp;
+    max_hp = state.max_hp;
+    attack_power = state.attack_power;
+
+    speed = state.speed;
+    max_speed = state.max_speed;
+
+    energy = state.energy;
+    max_energy = state.max_energy;
+
+    exp = state.exp;
+    exp_for_next_rank = state.exp_for_next_rank;
+    rank = state.rank;
+
+    x = state.x;
+    y = state.y;
+
+    abilities = std::move(new_abilities);
+    statuses = std::move(new_statuses);
 }

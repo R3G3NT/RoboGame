@@ -21,6 +21,8 @@ add_library(robogame_core STATIC
         Engine/Menu.cpp
         Engine/Input/ControlsConfig.cpp
         Engine/Input/InputHandler.cpp
+        Engine/Save/GameSave.cpp
+        Engine/Save/SaveManager.cpp
 )
 target_include_directories(robogame_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(robogame_core PRIVATE ${CURSES_INCLUDE_DIRS})

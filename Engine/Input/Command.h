@@ -2,7 +2,16 @@
 #define COMMAND_H_
 
 struct Command {
-    enum class Type { None, Move, Wait, Quit, UseAbility, ToggleMode };
+    enum class Type {
+        None,
+        Move,
+        Wait,
+        Quit,
+        UseAbility,
+        ToggleMode,
+        Save,
+        Load
+    };
 
     Type type = Type::None;
     int dx = 0;

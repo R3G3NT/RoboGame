@@ -23,10 +23,13 @@ int ControlsConfig::ParseKey(const std::string& key) {
     if (key == "LEFT") return KEY_LEFT;
     if (key == "RIGHT") return KEY_RIGHT;
 
-    if (key == "F1") return KEY_F(1);
-    if (key == "F2") return KEY_F(2);
-    if (key == "F3") return KEY_F(3);
-    if (key == "F4") return KEY_F(4);
+    if (key.size() >= 2 && key[0] == 'F') {
+        int number = std::stoi(key.substr(1));
+
+        if (number >= 1 && number <= 6) {
+            return KEY_F(number);
+        }
+    }
 
     if (key.size() == 1) {
         unsigned char ch = static_cast<unsigned char>(key[0]);
@@ -76,7 +79,7 @@ bool ControlsConfig::LoadFromFile(const std::string& file_path) {
 
         const std::unordered_set<std::string> required_commands = {
             "MOVE_UP", "MOVE_DOWN", "MOVE_LEFT", "MOVE_RIGHT",
-            "WAIT", "QUIT",
+            "WAIT", "QUIT", "SAVE", "LOAD",
             "USE_ABILITY_1", "USE_ABILITY_2",
             "USE_ABILITY_3", "USE_ABILITY_4",
             "TOGGLE_MODE_1", "TOGGLE_MODE_2",
@@ -129,6 +132,12 @@ bool ControlsConfig::LoadFromFile(const std::string& file_path) {
             }
             else if (name == "QUIT") {
                 command.type = Command::Type::Quit;
+            }
+            else if (name == "SAVE") {
+                command.type = Command::Type::Save;
+            }
+            else if (name == "LOAD") {
+                command.type = Command::Type::Load;
             }
             else if (name.starts_with("USE_ABILITY_")) {
                 command.type = Command::Type::UseAbility;

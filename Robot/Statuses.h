@@ -11,6 +11,8 @@ private:
     int duration = 2;
 
 public:
+    explicit SlowStatus(int duration = 2) : duration(duration) {}
+    
     std::string GetName() const override { return "Slow"; }
     int GetValue() const override { return duration; }
     bool IsExpired() const override { return duration <= 0; }

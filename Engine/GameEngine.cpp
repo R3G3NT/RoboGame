@@ -5,7 +5,10 @@
 #include "LevelLoader.h"
 #include "Robot/IAbility.h"
 #include "Robot/Abilities.h"
+#include "Engine/Save/SaveManager.h"
 #include <ncurses.h> 
+#include <stdexcept>
+#include <utility>
 
 GameEngine::GameEngine(int width, int height) : field(width, height) {}
 
@@ -340,6 +343,36 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
             Visualizer::UpdateScreen(field, current_move, player_ptr);
             return false;
         }
+        case Command::Type::Save: {
+            try {
+                GameSave save;
+                save.engine_state = GetState();
+
+                SaveManager::Save(save, "save.json");
+
+                ShowMessage("Game saved successfully!");
+            }
+            catch (const std::exception& e) {
+                ShowMessage(std::string("Save error: ") + e.what());
+            }
+
+            return false;
+        }
+
+        case Command::Type::Load: {
+            try {
+                GameSave save = SaveManager::Load("save.json");
+
+                RestoreState(save.engine_state);
+
+                ShowMessage("Game loaded successfully!");
+            }
+            catch (const std::exception& e) {
+                ShowMessage(std::string("Load error: ") + e.what());
+            }
+
+            return false;
+        }
         default:
             return false;
     }
@@ -469,4 +502,94 @@ bool GameEngine::Run() {
     }
 
     return player_ptr != nullptr;
+}
+
+GameEngineState GameEngine::GetState() const {
+    GameEngineState state;
+
+    state.field = field.GetState();
+    state.current_move = current_move;
+
+    for (const auto& robot : robots) {
+        state.robots.push_back(robot->GetState());
+    }
+
+    return state;
+}
+
+void GameEngine::RestoreState(const GameEngineState& state) {
+    if (state.current_move < 1) {
+        throw std::invalid_argument("Invalid current move");
+    }
+
+    // Создаём новое поле и восстанавливаем его состояние.
+    Field new_field(state.field.width, state.field.height);
+    new_field.RestoreState(state.field);
+
+    // Здесь будут храниться восстановленные роботы.
+    std::vector<std::shared_ptr<Robot>> new_robots;
+
+    std::shared_ptr<Robot> new_player = nullptr;
+
+    for (const RobotState& robot_state : state.robots) {
+        // Создаём робота с начальными параметрами.
+        auto robot = std::make_shared<Robot>(
+            robot_state.name,
+            static_cast<Robot::Type>(robot_state.type),
+            robot_state.max_hp,
+            robot_state.attack_power,
+            robot_state.max_energy,
+            robot_state.max_speed
+        );
+
+        // Восстанавливаем все характеристики,
+        // способности и статусы.
+        robot->RestoreState(robot_state);
+
+        // Проверяем координаты.
+        if (robot->x < 0 || robot->x >= new_field.GetWidth() ||
+            robot->y < 0 || robot->y >= new_field.GetHeight()) {
+            throw std::invalid_argument("Robot is outside the field");
+        }
+
+        Cell& cell = new_field.GetCell(robot->x, robot->y);
+
+        // Робот не может находиться в стене.
+        if (cell.GetTerrain() == Cell::Terrain::Wall) {
+            throw std::invalid_argument("Robot is inside a wall");
+        }
+
+        // Два робота не могут занимать одну клетку.
+        if (cell.HasRobot()) {
+            throw std::invalid_argument("Two robots occupy the same cell");
+        }
+
+        // Восстанавливаем связь робота с клеткой.
+        cell.SetRobot(robot.get());
+
+        // Ищем игрока.
+        if (robot->GetType() == Robot::Type::Player) {
+            if (new_player != nullptr) {
+                throw std::invalid_argument("Multiple players in save");
+            }
+
+            new_player = robot;
+        }
+
+        new_robots.push_back(robot);
+    }
+
+    // В сохранении обязательно должен быть игрок.
+    if (!new_player) {
+        throw std::invalid_argument("Player not found in save");
+    }
+
+    field = std::move(new_field);
+    robots = std::move(new_robots);
+    player_ptr = std::move(new_player);
+
+    current_move = state.current_move;
+    last_player_rank = player_ptr->GetRank();
+
+    quit_requested = false;
 }

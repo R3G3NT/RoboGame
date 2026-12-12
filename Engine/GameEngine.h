@@ -5,6 +5,7 @@
 #include "Robot/Robot.h"
 #include "Engine/Input/Command.h"
 #include "Engine/Input/InputHandler.h"
+#include "GameEngineState.h"
 #include <vector>
 #include <memory>
 
@@ -39,6 +40,9 @@ public:
 
     bool Step();
     bool Run();
+
+    GameEngineState GetState() const;
+    void RestoreState(const GameEngineState& state);
 };
 
 #endif

@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <memory>
+#include "FieldState.h"
 
 class Robot;
 class IStatus;
@@ -37,6 +38,9 @@ public:
     const std::vector<std::shared_ptr<IStatus>>& GetCellStatuses() const;
     
     void TransferRandomStatusToRobot(Robot* target_robot);
+
+    CellState GetState() const;
+    void RestoreState(const CellState& state);
 };
 
 #endif

@@ -31,3 +31,52 @@ void Field::ClearVisibility() {
         }
     }
 }
+
+FieldState Field::GetState() const {
+    FieldState state;
+
+    state.width = width;
+    state.height = height;
+
+    for (int y = 0; y < height; y++) {
+        std::vector<CellState> row;
+
+        for (int x = 0; x < width; x++) {
+            row.push_back(grid[y][x].GetState());
+        }
+
+        state.grid.push_back(row);
+    }
+
+    return state;
+}
+
+void Field::RestoreState(const FieldState& state) {
+    if (state.width < 10 || state.width > 60 ||
+        state.height < 5 || state.height > 20 ||
+        static_cast<int>(state.grid.size()) != state.height) {
+        throw std::invalid_argument("Invalid field state");
+    }
+
+    std::vector<std::vector<Cell>> new_grid;
+
+    for (int y = 0; y < state.height; y++) {
+        if (static_cast<int>(state.grid[y].size()) != state.width) {
+            throw std::invalid_argument("Invalid field row");
+        }
+
+        std::vector<Cell> row;
+
+        for (int x = 0; x < state.width; x++) {
+            Cell cell(Cell::Terrain::Floor);
+            cell.RestoreState(state.grid[y][x]);
+            row.push_back(std::move(cell));
+        }
+
+        new_grid.push_back(std::move(row));
+    }
+
+    width = state.width;
+    height = state.height;
+    grid = std::move(new_grid);
+}

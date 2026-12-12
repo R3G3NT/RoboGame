@@ -2,6 +2,7 @@
 #define FIELD_H_
 
 #include "Cell.h"
+#include "FieldState.h"
 #include <vector>
 
 class Field {
@@ -18,6 +19,9 @@ public:
 
     bool IsWalkable(int x, int y) const;
     void ClearVisibility();
+
+    FieldState GetState() const;
+    void RestoreState(const FieldState& state);
 };
 
 #endif

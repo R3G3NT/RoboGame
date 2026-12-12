@@ -1,6 +1,7 @@
 #ifndef ROBOT_H_
 #define ROBOT_H_
 
+#include "RobotState.h"
 #include <string>
 #include <vector>
 #include <memory>
@@ -70,6 +71,10 @@ public:
 
     void ResetEnergy();
     void ClearStatuses();
+
+    RobotState GetState() const;
+
+    void RestoreState(const RobotState& state);
 
 private:
     bool CheckRankUp();
