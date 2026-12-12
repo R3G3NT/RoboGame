@@ -144,12 +144,14 @@ bool ControlsConfig::LoadFromFile(const std::string& file_path) {
 
         key_bindings = std::move(new_bindings);
 
-        std::cout << "\r\n\nControls loaded successfully.\n";
+        printw("\r\n\nControls loaded successfully.\n");
+        getch();
         return true;
     }
     catch (const std::exception& e) {
-        std::cerr << "\r\n\nControls error: " << e.what() << '\n';
-        std::cerr << "\rDefault controls will be used.\n";
+        printw("\r\n\nControls error: %s\n", e.what());
+        printw("\rDefault controls will be used.\n");
+        getch();
 
         SetDefaultControls();
         return false;

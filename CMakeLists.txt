@@ -15,12 +15,12 @@ add_library(robogame_core STATIC
         Field/Cell.cpp
         Engine/Visualizer.cpp
         Engine/GameEngine.cpp
-        Engine/InputHandler.cpp
         Engine/LevelLoader.cpp
         Engine/Levels/FixedLevelStrategy.cpp
         Engine/Levels/InfiniteLevelStrategy.cpp
         Engine/Menu.cpp
-        Engine/ControlsConfig.cpp
+        Engine/Input/ControlsConfig.cpp
+        Engine/Input/InputHandler.cpp
 )
 target_include_directories(robogame_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(robogame_core PRIVATE ${CURSES_INCLUDE_DIRS})

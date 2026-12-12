@@ -15,7 +15,7 @@ void Visualizer::InitScreen() {
     keypad(stdscr, TRUE);  // Разрешаем стрелочки и F-клавиши
     curs_set(0);           // Прячем мигающий курсор
 
-if (has_colors()) {
+    if (has_colors()) {
         start_color();
         // Заставляем ncurses брать настройки вашей темы терминала
         use_default_colors(); 
@@ -156,7 +156,6 @@ void Visualizer::DrawStatus(std::shared_ptr<Robot> robot) {
 }
 
 void Visualizer::UpdateScreen(Field& field, int current_move, std::shared_ptr<Robot> player_ptr) {
-    refresh();
     erase();
     Visualizer::Draw(field);
     printw("\n");

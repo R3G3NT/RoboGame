@@ -3,8 +3,8 @@
 
 #include "Field/Field.h"
 #include "Robot/Robot.h"
-#include "Engine/Command.h"
-#include "Engine/InputHandler.h"
+#include "Engine/Input/Command.h"
+#include "Engine/Input/InputHandler.h"
 #include <vector>
 #include <memory>
 
