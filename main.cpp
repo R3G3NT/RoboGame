@@ -8,6 +8,7 @@
 #include <memory>
 #include <cstdlib>
 #include <ctime>
+#include "iostream"
 
 int main() {
     std::srand(std::time(nullptr));
@@ -20,6 +21,7 @@ int main() {
     } 
     catch (const std::exception& e) {
         Visualizer::Shutdown();
+        std::cerr << "Error: " << e.what() << '\n';
         return 1;
     }
 
