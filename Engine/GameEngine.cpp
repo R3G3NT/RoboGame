@@ -25,6 +25,10 @@ std::shared_ptr<Robot> GameEngine::GetPlayer() const {
     return player_ptr;
 }
 
+bool GameEngine::IsQuitRequested() const {
+    return quit_requested;
+}
+
 /**
  * @brief Перемещает робота по игровому полю в заданном направлении с учетом его скорости.
  * @return true — если робот наткнулся на другого робота и произошло взаимодействие (Interact).
@@ -222,7 +226,7 @@ std::pair<int, int> GameEngine::SelectTargetCoordinate() {
 }
 
 void GameEngine::MovePlayer(int dx, int dy) {
-    while ((dx != 0 || dy != 0) && player_ptr->GetSpeed() != 0) {
+    while ((dx != 0 || dy != 0) && player_ptr->GetSpeed() != 0 && !quit_requested) {
         bool was_interacted = MoveRobot(player_ptr->x, player_ptr->y, dx, dy);
         player_ptr->ChangeSpeed(-1);
 
@@ -234,8 +238,8 @@ void GameEngine::MovePlayer(int dx, int dy) {
         if (player_ptr->GetSpeed() != 0 && !was_interacted) {
             Command next = InputHandler::ReadFromKeyboard();
             if (next.type == Command::Type::Quit) {
-                Visualizer::Shutdown();
-                exit(0);
+                quit_requested = true;
+                break;
             }
             else if (next.type == Command::Type::Move) {
                 dx = next.dx;
@@ -259,8 +263,8 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
 
     switch (cmd.type) {
         case Command::Type::Quit:
-            Visualizer::Shutdown();
-            exit(0);
+            quit_requested = true;
+            return true;
         case Command::Type::Wait:
             player_ptr->ChangeEnergy(Config::EnergyPerWait);
             return true; 
@@ -435,9 +439,13 @@ bool GameEngine::Run() {
 
             player_turn_ended = HandlePlayerTurn(cmd);
 
-            if (!player_ptr) {
+            if (!player_ptr || quit_requested) {
                 break;
             }
+        }
+
+        if (quit_requested) {
+            return false;
         }
 
         if (player_ptr) {

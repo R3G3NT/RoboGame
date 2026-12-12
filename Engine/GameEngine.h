@@ -13,6 +13,7 @@ private:
     std::shared_ptr<Robot> player_ptr = nullptr;
     int last_player_rank = 1;
     int current_move = 1;
+    bool quit_requested = false;
 
     bool HandlePlayerTurn(Command cmd);
     void MovePlayer(int dx, int dy);
@@ -30,6 +31,7 @@ public:
     std::pair<int, int> SelectTargetCoordinate();
     bool MoveRobot(int from_x, int from_y, int dx, int dy);
     void UpdateVisibility();
+    bool IsQuitRequested() const;
 
     std::shared_ptr<Robot> GetPlayer() const;
 

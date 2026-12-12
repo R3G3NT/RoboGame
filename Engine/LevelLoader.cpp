@@ -45,10 +45,10 @@ std::shared_ptr<IAbility> LevelLoader::ShowAbilitySelectionMenu() {
 
             if (i == choice) {
                 attron(A_REVERSE | A_BOLD);
-                mvprintw(2 + i, 0, "-> %-15s (%d EN)", name.c_str(), cost);
+                mvprintw(2 + i, 0, "%s (%d EN)", name.c_str(), cost);
                 attroff(A_REVERSE | A_BOLD);
             } else {
-                mvprintw(2 + i, 0, "   %-15s (%d EN)", name.c_str(), cost);
+                mvprintw(2 + i, 0, "%s (%d EN)", name.c_str(), cost);
             }
         }
 

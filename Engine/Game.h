@@ -14,9 +14,16 @@ private:
     LevelStrategy level_strategy;
 
 public:
+    bool quit_requested = false;
+
+    bool IsQuitRequested() const {
+        return quit_requested;
+    }
+
     explicit Game(LevelStrategy strategy): level_strategy(strategy) {}
 
     bool Run() {
+        quit_requested = false;
         std::shared_ptr<Robot> player = nullptr;
 
         while (level_strategy.HasNextLevel()) {
@@ -43,6 +50,11 @@ public:
             }
 
             bool victory = engine.Run();
+
+            if (engine.IsQuitRequested()) {
+                quit_requested = true;
+                return false;
+            }
 
             if (!victory) {
                 return false;

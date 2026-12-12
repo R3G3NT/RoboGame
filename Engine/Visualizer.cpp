@@ -204,10 +204,10 @@ void Visualizer::ShowUpgradeMenu(std::shared_ptr<Robot> player) {
         for (int i = 0; i < static_cast<int>(menu_items.size()); i++) {
             if (i == choice) {
                 attron(A_REVERSE | A_BOLD);
-                mvprintw(2 + i, 0, "-> %s", menu_items[i].c_str());
+                mvprintw(2 + i, 0, "%s", menu_items[i].c_str());
                 attroff(A_REVERSE | A_BOLD);
             } else {
-                mvprintw(2 + i, 0, "   %s", menu_items[i].c_str());
+                mvprintw(2 + i, 0, "%s", menu_items[i].c_str());
             }
         }
 
