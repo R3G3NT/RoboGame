@@ -72,8 +72,8 @@ int main() {
                         }
                         catch (const std::exception& e) {
                             clear();
-                            mvprintw(2, 2, "Error: %s", e.what());
-                            mvprintw(4, 2, "Press any key to continue...");
+                            mvprintw(2, 0, "Error: %s", e.what());
+                            mvprintw(9, 0, "Press any key to continue...");
                             refresh();
                             getch();
                             selecting_mode = false;

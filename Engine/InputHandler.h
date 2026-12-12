@@ -1,11 +1,18 @@
 #ifndef INPUT_HANDLER_H_
 #define INPUT_HANDLER_H_
 
-#include "Command.h"
+#include "ControlsConfig.h"
+
+#include <string>
 
 class InputHandler {
+private:
+    ControlsConfig controls;
+
 public:
-    static Command ReadFromKeyboard();
+    explicit InputHandler(const std::string& config_path = "../config/controls.json");
+
+    Command ReadFromKeyboard() const;
 };
 
 #endif

@@ -1,0 +1,16 @@
+{
+    "MOVE_UP": "UP",
+    "MOVE_DOWN": "DOWN",
+    "MOVE_LEFT": "LEFT",
+    "MOVE_RIGHT": "RIGHT",
+    "WAIT": "ENTER",
+    "QUIT": "Q",
+    "USE_ABILITY_1": "1",
+    "USE_ABILITY_2": "2",
+    "USE_ABILITY_3": "3",
+    "USE_ABILITY_4": "4",
+    "TOGGLE_MODE_1": "F1",
+    "TOGGLE_MODE_2": "F2",
+    "TOGGLE_MODE_3": "F3",
+    "TOGGLE_MODE_4": "F4"
+}

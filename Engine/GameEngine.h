@@ -4,11 +4,13 @@
 #include "Field/Field.h"
 #include "Robot/Robot.h"
 #include "Engine/Command.h"
+#include "Engine/InputHandler.h"
 #include <vector>
 #include <memory>
 
 class GameEngine {
 private:
+    InputHandler input_handler;
     std::vector<std::shared_ptr<Robot>> robots;
     std::shared_ptr<Robot> player_ptr = nullptr;
     int last_player_rank = 1;

@@ -201,8 +201,8 @@ std::pair<int, int> GameEngine::SelectTargetCoordinate() {
     while (true) {
         move(target_y, target_x); 
         refresh();
-        
-        Command input = InputHandler::ReadFromKeyboard();
+
+        Command input = input_handler.ReadFromKeyboard();
         
         if (input.type == Command::Type::Move) {
             int next_x = target_x + input.dx;
@@ -236,7 +236,7 @@ void GameEngine::MovePlayer(int dx, int dy) {
 
         dx = dy = 0;
         if (player_ptr->GetSpeed() != 0 && !was_interacted) {
-            Command next = InputHandler::ReadFromKeyboard();
+            Command next = input_handler.ReadFromKeyboard();
             if (next.type == Command::Type::Quit) {
                 quit_requested = true;
                 break;
@@ -299,7 +299,8 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
             if (name == "Ranged Attack" || name == "Teleport") {
                 auto [target_x, target_y] = SelectTargetCoordinate();
                 if (target_x == -1 && target_y == -1) {
-                    return false;
+                    quit_requested = true;
+                    return true;
                 }
                 tx = target_x;
                 ty = target_y;
@@ -431,7 +432,7 @@ bool GameEngine::Run() {
                 refresh();
             }
 
-            Command cmd = InputHandler::ReadFromKeyboard();
+            Command cmd = input_handler.ReadFromKeyboard();
 
             if (!can_use_any_ability && cmd.type == Command::Type::UseAbility) {
                 continue; 

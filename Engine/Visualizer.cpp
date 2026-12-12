@@ -156,6 +156,7 @@ void Visualizer::DrawStatus(std::shared_ptr<Robot> robot) {
 }
 
 void Visualizer::UpdateScreen(Field& field, int current_move, std::shared_ptr<Robot> player_ptr) {
+    refresh();
     erase();
     Visualizer::Draw(field);
     printw("\n");
