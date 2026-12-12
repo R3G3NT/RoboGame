@@ -42,10 +42,10 @@ int ControlsConfig::ParseKey(const std::string& key) {
 void ControlsConfig::SetDefaultControls() {
     key_bindings.clear();
 
-    key_bindings['w'] = {Command::Type::Move, 0, -1};
-    key_bindings['s'] = {Command::Type::Move, 0, 1};
-    key_bindings['a'] = {Command::Type::Move, -1, 0};
-    key_bindings['d'] = {Command::Type::Move, 1, 0};
+    key_bindings[KEY_UP] = {Command::Type::Move, 0, -1};
+    key_bindings[KEY_DOWN] = {Command::Type::Move, 0, 1};
+    key_bindings[KEY_LEFT] = {Command::Type::Move, -1, 0};
+    key_bindings[KEY_RIGHT] = {Command::Type::Move, 1, 0};
 
     key_bindings[' '] = {Command::Type::Wait};
     key_bindings['q'] = {Command::Type::Quit};
