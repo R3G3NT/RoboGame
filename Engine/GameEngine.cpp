@@ -348,6 +348,9 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
                 GameSave save;
                 save.engine_state = GetState();
 
+                save.strategy_type = strategy_type;
+                save.strategy_progress = strategy_progress;
+
                 SaveManager::Save(save, "save.json");
 
                 ShowMessage("Game saved successfully!");
@@ -363,7 +366,15 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
             try {
                 GameSave save = SaveManager::Load("save.json");
 
+                if (save.strategy_type != strategy_type) {
+                    throw std::runtime_error(
+                        "Save file belongs to a different game mode"
+                    );
+                }
+
                 RestoreState(save.engine_state);
+
+                strategy_progress = save.strategy_progress;
 
                 ShowMessage("Game loaded successfully!");
             }
@@ -592,4 +603,17 @@ void GameEngine::RestoreState(const GameEngineState& state) {
     last_player_rank = player_ptr->GetRank();
 
     quit_requested = false;
+}
+
+void GameEngine::SetStrategyInfo(const std::string& type, int progress) {
+    strategy_type = type;
+    strategy_progress = progress;
+}
+
+const std::string& GameEngine::GetStrategyType() const {
+    return strategy_type;
+}
+
+int GameEngine::GetStrategyProgress() const {
+    return strategy_progress;
 }

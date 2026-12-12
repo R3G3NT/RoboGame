@@ -12,6 +12,12 @@ public:
 
     // Возвращает следующий уровень.
     virtual LevelData GetNextLevel() = 0;
+
+    // Возвращает прогресс стратегии.
+    virtual int GetProgress() const = 0;
+
+    // Восстанавливает прогресс стратегии.
+    virtual void SetProgress(int progress) = 0;
 };
 
 #endif

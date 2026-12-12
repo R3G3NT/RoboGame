@@ -57,6 +57,7 @@ int Menu::ShowMenu(const std::string& title, const std::vector<std::string>& opt
 int Menu::ShowMainMenu() {
     return ShowMenu("ROBOGAME", {
         "New Game",
+        "Load Game",
         "Exit"
     });
 }

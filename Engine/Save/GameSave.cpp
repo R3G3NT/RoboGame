@@ -5,6 +5,10 @@ using json = nlohmann::json;
 json ToJson(const GameSave& save) {
     json result;
 
+    // Сохраняем информацию о стратегии.
+    result["strategy_type"] = save.strategy_type;
+    result["strategy_progress"] = save.strategy_progress;
+
     // Сохраняем номер текущего хода.
     result["current_move"] = save.engine_state.current_move;
 
@@ -91,18 +95,20 @@ json ToJson(const GameSave& save) {
 GameSave FromJson(const json& json_data) {
     GameSave save;
 
+    // Загружаем информацию о стратегии.
+    save.strategy_type = json_data.at("strategy_type").get<std::string>();
+
+    save.strategy_progress = json_data.at("strategy_progress").get<int>();
+
     // Загружаем номер текущего хода.
-    save.engine_state.current_move =
-        json_data.at("current_move").get<int>();
+    save.engine_state.current_move = json_data.at("current_move").get<int>();
 
     // Загружаем поле.
     const auto& field_json = json_data.at("field");
 
-    save.engine_state.field.width =
-        field_json.at("width").get<int>();
+    save.engine_state.field.width = field_json.at("width").get<int>();
 
-    save.engine_state.field.height =
-        field_json.at("height").get<int>();
+    save.engine_state.field.height = field_json.at("height").get<int>();
 
     for (const auto& json_row : field_json.at("grid")) {
         std::vector<CellState> row;
@@ -116,11 +122,9 @@ GameSave FromJson(const json& json_data) {
             for (const auto& json_status : json_cell.at("statuses")) {
                 CellStatusState status;
 
-                status.name =
-                    json_status.at("name").get<std::string>();
+                status.name = json_status.at("name").get<std::string>();
 
-                status.value =
-                    json_status.at("value").get<int>();
+                status.value = json_status.at("value").get<int>();
 
                 cell.statuses.push_back(status);
             }
@@ -149,8 +153,7 @@ GameSave FromJson(const json& json_data) {
         robot.max_energy = json_robot.at("max_energy").get<int>();
 
         robot.exp = json_robot.at("exp").get<int>();
-        robot.exp_for_next_rank =
-            json_robot.at("exp_for_next_rank").get<int>();
+        robot.exp_for_next_rank = json_robot.at("exp_for_next_rank").get<int>();
 
         robot.rank = json_robot.at("rank").get<int>();
 
@@ -161,11 +164,9 @@ GameSave FromJson(const json& json_data) {
         for (const auto& json_ability : json_robot.at("abilities")) {
             AbilityState ability;
 
-            ability.name =
-                json_ability.at("name").get<std::string>();
+            ability.name = json_ability.at("name").get<std::string>();
 
-            ability.level =
-                json_ability.at("level").get<int>();
+            ability.level = json_ability.at("level").get<int>();
 
             robot.abilities.push_back(ability);
         }
@@ -174,11 +175,9 @@ GameSave FromJson(const json& json_data) {
         for (const auto& json_status : json_robot.at("statuses")) {
             StatusState status;
 
-            status.name =
-                json_status.at("name").get<std::string>();
+            status.name = json_status.at("name").get<std::string>();
 
-            status.value =
-                json_status.at("value").get<int>();
+            status.value = json_status.at("value").get<int>();
 
             robot.statuses.push_back(status);
         }

@@ -123,6 +123,18 @@ public:
 
         return level;
     }
+
+    int GetProgress() const override {
+        return current_level;
+    }
+
+    void SetProgress(int progress) override {
+        if (progress < 0 || progress > N) {
+            throw std::invalid_argument("Invalid random level progress");
+        }
+
+        current_level = progress;
+    }
 };
 
 #endif

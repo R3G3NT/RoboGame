@@ -44,3 +44,15 @@ LevelData FixedLevelStrategy::GetNextLevel() {
 
     return level;
 }
+
+int FixedLevelStrategy::GetProgress() const {
+    return current_level;
+}
+
+void FixedLevelStrategy::SetProgress(int progress) {
+    if (progress < 0 || progress > static_cast<int>(level_files.size())) {
+        throw std::invalid_argument("Invalid fixed level progress");
+    }
+
+    current_level = progress;
+}

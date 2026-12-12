@@ -17,6 +17,10 @@ public:
     bool HasNextLevel() const override;
 
     LevelData GetNextLevel() override;
+
+    int GetProgress() const override;
+
+    void SetProgress(int progress) override;
 };
 
 #endif

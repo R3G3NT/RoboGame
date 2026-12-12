@@ -6,6 +6,8 @@
 #include "Engine/Levels/RandomLevelStrategy.h"
 #include "Engine/Levels/InfiniteLevelStrategy.h"
 #include "Engine/Game.h"
+#include "Engine/Save/SaveManager.h"
+#include "Engine/Save/GameSave.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -83,11 +85,48 @@ int main() {
                     break;
                 }
 
-                case 2:
-                    running = false;
-                    break;
+                case 2: {
+                    try {
+                        GameSave save = SaveManager::Load("save.json");
 
-                case 0:
+                        if (save.strategy_type == "fixed") {
+                            FixedLevelStrategy strategy({
+                                "../levels/level1.txt",
+                                "../levels/level2.txt"
+                            });
+
+                            Game<FixedLevelStrategy> game(strategy);
+                            game.RunFromSave();
+                        }
+                        else if (save.strategy_type == "random") {
+                            RandomLevelStrategy<5> strategy;
+
+                            Game<RandomLevelStrategy<5>> game(strategy);
+                            game.RunFromSave();
+                        }
+                        else if (save.strategy_type == "infinite") {
+                            InfiniteLevelStrategy strategy;
+
+                            Game<InfiniteLevelStrategy> game(strategy);
+                            game.RunFromSave();
+                        }
+                        else {
+                            throw std::runtime_error("Unknown strategy type");
+                        }
+                    }
+                    catch (const std::exception& e) {
+                        clear();
+                        mvprintw(2, 0, "Load error: %s", e.what());
+                        mvprintw(9, 0, "Press any key to continue...");
+                        refresh();
+                        getch();
+                    }
+
+                    break;
+                }
+
+                case 3:
+                    running = false;
                     break;
 
                 default:

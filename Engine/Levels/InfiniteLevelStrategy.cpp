@@ -107,3 +107,15 @@ LevelData InfiniteLevelStrategy::GetNextLevel() {
 
     return level;
 }
+
+int InfiniteLevelStrategy::GetProgress() const {
+    return current_level;
+}
+
+void InfiniteLevelStrategy::SetProgress(int progress) {
+    if (progress < 0 || progress > MAX_DIFFICULTY) {
+        throw std::invalid_argument("Invalid infinite level progress");
+    }
+
+    current_level = progress;
+}

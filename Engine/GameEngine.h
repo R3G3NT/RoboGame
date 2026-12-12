@@ -8,6 +8,7 @@
 #include "GameEngineState.h"
 #include <vector>
 #include <memory>
+#include <string>
 
 class GameEngine {
 private:
@@ -17,6 +18,8 @@ private:
     int last_player_rank = 1;
     int current_move = 1;
     bool quit_requested = false;
+    std::string strategy_type;
+    int strategy_progress = 0;
 
     bool HandlePlayerTurn(Command cmd);
     void MovePlayer(int dx, int dy);
@@ -43,6 +46,10 @@ public:
 
     GameEngineState GetState() const;
     void RestoreState(const GameEngineState& state);
+
+    void SetStrategyInfo(const std::string& type, int progress);
+    const std::string& GetStrategyType() const;
+    int GetStrategyProgress() const;
 };
 
 #endif
