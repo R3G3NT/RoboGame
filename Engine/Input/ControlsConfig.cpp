@@ -50,7 +50,7 @@ void ControlsConfig::SetDefaultControls() {
     key_bindings[KEY_LEFT] = {Command::Type::Move, -1, 0};
     key_bindings[KEY_RIGHT] = {Command::Type::Move, 1, 0};
 
-    key_bindings[' '] = {Command::Type::Wait};
+    key_bindings['\n'] = {Command::Type::Wait};
     key_bindings['q'] = {Command::Type::Quit};
 
     key_bindings[KEY_F(5)] = {Command::Type::Save};
