@@ -210,8 +210,7 @@ void Visualizer::ShowUpgradeMenu(std::shared_ptr<Robot> player) {
                 mvprintw(2 + i, 0, "%s", menu_items[i].c_str());
             }
         }
-
-        mvprintw(3 + menu_items.size(), 0, "Use Arrow Keys / WASD, Enter to Confirm.");
+        
         refresh();
 
         int ch = getch();

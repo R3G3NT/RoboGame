@@ -24,8 +24,6 @@ int Menu::ShowMenu(const std::string& title, const std::vector<std::string>& opt
             }
         }
 
-        mvprintw(7, 0, "Use Arrow Keys / WASD to Navigate, Enter to Confirm.");
-
         refresh();
 
         int key = getch();

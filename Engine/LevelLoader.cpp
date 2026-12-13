@@ -52,7 +52,6 @@ std::shared_ptr<IAbility> LevelLoader::ShowAbilitySelectionMenu() {
             }
         }
 
-        mvprintw(7, 0, "Use Arrow Keys / WASD to Navigate, Enter to Confirm.");
         refresh();
 
         int ch = getch();
