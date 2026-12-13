@@ -99,7 +99,7 @@ public:
 
         try {
             // Читаем сохранение.
-            GameSave save = SaveManager::Load("../saves/save.json");
+            GameSave save = SaveManager::Load("../save.json");
 
             // Проверяем режим игры.
             if (save.strategy_type != GetStrategyType()) {

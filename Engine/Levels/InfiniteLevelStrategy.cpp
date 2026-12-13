@@ -55,10 +55,6 @@ LevelData InfiniteLevelStrategy::GetNextLevel() {
     // Определяем сложность.
     int difficulty = current_level + 1;
 
-    if (difficulty > MAX_DIFFICULTY) {
-        difficulty = MAX_DIFFICULTY;
-    }
-
     level.difficulty = difficulty;
 
     level.map = std::vector<std::string>(HEIGHT, std::string(WIDTH, '.'));
@@ -101,9 +97,7 @@ LevelData InfiniteLevelStrategy::GetNextLevel() {
 
     GenerateStatusCells(level, 3 + difficulty * 2, free_cells);
 
-    if (current_level < MAX_DIFFICULTY) {
-        current_level++;
-    }
+    current_level++;
 
     return level;
 }
@@ -113,7 +107,7 @@ int InfiniteLevelStrategy::GetProgress() const {
 }
 
 void InfiniteLevelStrategy::SetProgress(int progress) {
-    if (progress < 0 || progress > MAX_DIFFICULTY) {
+    if (progress < 0) {
         throw std::invalid_argument("Invalid infinite level progress");
     }
 

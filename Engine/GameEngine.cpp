@@ -351,7 +351,7 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
                 save.strategy_type = strategy_type;
                 save.strategy_progress = strategy_progress;
 
-                SaveManager::Save(save, "../saves/save.json");
+                SaveManager::Save(save, "../save.json");
 
                 ShowMessage("Game saved successfully!");
             }
@@ -364,7 +364,7 @@ bool GameEngine::HandlePlayerTurn(Command cmd) {
 
         case Command::Type::Load: {
             try {
-                GameSave save = SaveManager::Load("../saves/save.json");
+                GameSave save = SaveManager::Load("../save.json");
 
                 if (save.strategy_type != strategy_type) {
                     throw std::runtime_error(

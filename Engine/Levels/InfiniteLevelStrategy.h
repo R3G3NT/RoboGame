@@ -14,7 +14,6 @@ private:
 
     int WIDTH = 30;
     int HEIGHT = 12;
-    int MAX_DIFFICULTY = 10;
 
     int RandomNumber(int min, int max);
 

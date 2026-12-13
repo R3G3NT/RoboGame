@@ -10,7 +10,7 @@ private:
     ControlsConfig controls;
 
 public:
-    explicit InputHandler(const std::string& config_path = "../config/controls.json");
+    explicit InputHandler(const std::string& config_path = "../controls.json");
 
     Command ReadFromKeyboard() const;
 };

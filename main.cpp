@@ -87,7 +87,7 @@ int main() {
 
                 case 2: {
                     try {
-                        GameSave save = SaveManager::Load("../saves/save.json");
+                        GameSave save = SaveManager::Load("../save.json");
 
                         if (save.strategy_type == "fixed") {
                             FixedLevelStrategy strategy({

@@ -16,7 +16,6 @@ private:
 
     int WIDTH = 30;
     int HEIGHT = 12;
-    int MAX_DIFFICULTY = 10;
 
     int RandomNumber(int min, int max) {
         return (std::rand() % (max - min + 1)) + min;
@@ -74,10 +73,6 @@ public:
 
         // Определяем сложность.
         int difficulty = current_level + 1;
-
-        if (difficulty > MAX_DIFFICULTY) {
-            difficulty = MAX_DIFFICULTY;
-        }
 
         level.difficulty = difficulty;
 

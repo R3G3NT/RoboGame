@@ -53,6 +53,9 @@ void ControlsConfig::SetDefaultControls() {
     key_bindings[' '] = {Command::Type::Wait};
     key_bindings['q'] = {Command::Type::Quit};
 
+    key_bindings[KEY_F(5)] = {Command::Type::Save};
+    key_bindings[KEY_F(6)] = {Command::Type::Load};
+
     for (int i = 0; i < 4; i++) {
         key_bindings['1' + i] = {Command::Type::UseAbility, 0, 0, i};
     }
