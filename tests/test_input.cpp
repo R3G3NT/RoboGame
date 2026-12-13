@@ -11,7 +11,7 @@ TEST(Input, DefaultControlsAreSet) {
     EXPECT_EQ(controls.GetCommand(KEY_LEFT).type, Command::Type::Move);
     EXPECT_EQ(controls.GetCommand(KEY_RIGHT).type, Command::Type::Move);
 
-    EXPECT_EQ(controls.GetCommand(' ').type, Command::Type::Wait);
+    EXPECT_EQ(controls.GetCommand('\n').type, Command::Type::Wait);
     EXPECT_EQ(controls.GetCommand('q').type, Command::Type::Quit);
     EXPECT_EQ(controls.GetCommand(KEY_F(5)).type, Command::Type::Save);
     EXPECT_EQ(controls.GetCommand(KEY_F(6)).type, Command::Type::Load);
