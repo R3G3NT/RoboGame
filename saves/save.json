@@ -1,0 +1,3172 @@
+{
+    "current_move": 53,
+    "field": {
+        "grid": [
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Overload",
+                            "value": 1
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Overload",
+                            "value": 1
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Slow",
+                            "value": 2
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Shield",
+                            "value": 25
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Overload",
+                            "value": 1
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Slow",
+                            "value": 2
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 2,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Slow",
+                            "value": 2
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Shield",
+                            "value": 25
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [
+                        {
+                            "name": "Burn",
+                            "value": 2
+                        },
+                        {
+                            "name": "Shield",
+                            "value": 25
+                        }
+                    ],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 0,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ],
+            [
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": true
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                },
+                {
+                    "statuses": [],
+                    "terrain": 1,
+                    "visible": false
+                }
+            ]
+        ],
+        "height": 12,
+        "width": 50
+    },
+    "robots": [
+        {
+            "abilities": [],
+            "attack_power": 5,
+            "energy": 20,
+            "exp": 0,
+            "exp_for_next_rank": 50,
+            "hp": 30,
+            "max_energy": 20,
+            "max_hp": 30,
+            "max_speed": 0,
+            "name": "Friend1",
+            "rank": 1,
+            "speed": 0,
+            "statuses": [],
+            "type": 1,
+            "x": 18,
+            "y": 1
+        },
+        {
+            "abilities": [
+                {
+                    "level": 1,
+                    "name": "Ranged Attack"
+                },
+                {
+                    "level": 1,
+                    "name": "Area Attack"
+                }
+            ],
+            "attack_power": 25,
+            "energy": 85,
+            "exp": 5,
+            "exp_for_next_rank": 100,
+            "hp": 125,
+            "max_energy": 85,
+            "max_hp": 125,
+            "max_speed": 1,
+            "name": "Optimus",
+            "rank": 2,
+            "speed": 1,
+            "statuses": [],
+            "type": 0,
+            "x": 20,
+            "y": 6
+        },
+        {
+            "abilities": [
+                {
+                    "level": 1,
+                    "name": "Self Heal"
+                }
+            ],
+            "attack_power": 10,
+            "energy": 30,
+            "exp": 0,
+            "exp_for_next_rank": 50,
+            "hp": 50,
+            "max_energy": 30,
+            "max_hp": 50,
+            "max_speed": 1,
+            "name": "Enemy1",
+            "rank": 1,
+            "speed": 1,
+            "statuses": [],
+            "type": 2,
+            "x": 37,
+            "y": 3
+        },
+        {
+            "abilities": [],
+            "attack_power": 5,
+            "energy": 20,
+            "exp": 0,
+            "exp_for_next_rank": 50,
+            "hp": 30,
+            "max_energy": 20,
+            "max_hp": 30,
+            "max_speed": 0,
+            "name": "Friend2",
+            "rank": 1,
+            "speed": 0,
+            "statuses": [],
+            "type": 1,
+            "x": 33,
+            "y": 6
+        }
+    ],
+    "strategy_progress": 2,
+    "strategy_type": "fixed"
+}
