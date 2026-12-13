@@ -1,14 +1,231 @@
 @startuml classes
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
-' Данные поля
+' =========================
+' Игровой процесс
+' =========================
+
+class "Game<LevelStrategy>" as Game {
+    - level_strategy : LevelStrategy
+    + quit_requested : bool
+    - GetStrategyType() : std::string
+    - RunLevels(player : std::shared_ptr<Robot>) : bool
+    + Game(strategy : LevelStrategy)
+    + IsQuitRequested() : bool
+    + Run() : bool
+    + RunFromSave() : bool
+}
+
+class GameEngine {
+    - input_handler : InputHandler
+    - robots : std::vector<std::shared_ptr<Robot>>
+    - player_ptr : std::shared_ptr<Robot>
+    - last_player_rank : int
+    - current_move : int
+    - quit_requested : bool
+    - strategy_type : std::string
+    - strategy_progress : int
+    + field : Field
+    --
+    + GameEngine(width : int, height : int)
+    + SpawnRobot(robot : std::shared_ptr<Robot>, x : int, y : int) : void
+    + SelectTargetCoordinate() : std::pair<int, int>
+    + MoveRobot(from_x : int, from_y : int, dx : int, dy : int) : bool
+    + UpdateVisibility() : void
+    + IsQuitRequested() : bool
+    + GetPlayer() : std::shared_ptr<Robot>
+    + Step() : bool
+    + Run() : bool
+    + GetState() : GameEngineState
+    + RestoreState(state : const GameEngineState&) : void
+    + SetStrategyInfo(type : const std::string&, progress : int) : void
+    + GetStrategyType() : const std::string&
+    + GetStrategyProgress() : int
+    - HandlePlayerTurn(cmd : Command) : bool
+    - MovePlayer(dx : int, dy : int) : void
+    - HandleEnemiesTurn() : void
+    - CleanDeadRobots() : void
+    - ShowMessage(message : const std::string&) : void
+}
+
+class LevelLoader {
+    - {static} ShowAbilitySelectionMenu() : std::shared_ptr<IAbility>
+    - {static} GenerateOneRandomStatus(cell : Cell&) : void
+    --
+    + {static} Load(engine : GameEngine&, level : const std::vector<std::string>&, difficulty : int, player : std::shared_ptr<Robot>) : void
+}
+
+Game *-- "1" GameEngine : creates per level
+Game --> ILevelStrategy : uses template parameter
+Game ..> LevelLoader : loads level
+Game ..> SaveManager : loads save at startup
+GameEngine ..> SaveManager : save/load during game
+
+' =========================
+' Стратегии уровней
+' =========================
+
+interface ILevelStrategy {
+    + {abstract} HasNextLevel() : bool
+    + {abstract} GetNextLevel() : LevelData
+    + {abstract} GetProgress() : int
+    + {abstract} SetProgress(progress : int) : void
+}
+
+class FixedLevelStrategy {
+    - level_files : std::vector<std::string>
+    - current_level : int
+    + FixedLevelStrategy(level_files : const std::vector<std::string>&)
+    + HasNextLevel() : bool
+    + GetNextLevel() : LevelData
+    + GetProgress() : int
+    + SetProgress(progress : int) : void
+}
+
+class "RandomLevelStrategy<N>" as RandomLevelStrategy {
+    - current_level : int
+    - WIDTH : int
+    - HEIGHT : int
+    - RandomNumber(min : int, max : int) : int
+    - PlaceObject(level : LevelData&, object : char, free_cells : std::vector<std::pair<int,int>>&) : bool
+    - GenerateFriends(level : LevelData&, count : int, free_cells : std::vector<std::pair<int,int>>&) : void
+    - GenerateObstacles(level : LevelData&, count : int, free_cells : std::vector<std::pair<int,int>>&) : void
+    - GenerateStatusCells(level : LevelData&, count : int, free_cells : std::vector<std::pair<int,int>>&) : void
+    + HasNextLevel() : bool
+    + GetNextLevel() : LevelData
+    + GetProgress() : int
+    + SetProgress(progress : int) : void
+}
+
+class InfiniteLevelStrategy {
+    - current_level : int
+    - WIDTH : int
+    - HEIGHT : int
+    - RandomNumber(min : int, max : int) : int
+    - PlaceObject(level : LevelData&, object : char, free_cells : std::vector<std::pair<int,int>>&) : bool
+    - GenerateObstacles(level : LevelData&, count : int, free_cells : std::vector<std::pair<int,int>>&) : void
+    - GenerateStatusCells(level : LevelData&, count : int, free_cells : std::vector<std::pair<int,int>>&) : void
+    - GenerateFriends(level : LevelData&, count : int, free_cells : std::vector<std::pair<int,int>>&) : void
+    + HasNextLevel() : bool
+    + GetNextLevel() : LevelData
+    + GetProgress() : int
+    + SetProgress(progress : int) : void
+}
+
+class LevelData {
+    + map : std::vector<std::string>
+    + difficulty : int = 1
+}
+
+ILevelStrategy <|.. FixedLevelStrategy
+ILevelStrategy <|.. RandomLevelStrategy
+ILevelStrategy <|.. InfiniteLevelStrategy
+Game ..> LevelData : receives
+
+' =========================
+' Сохранение и восстановление
+' =========================
+
+class GameSave {
+    + engine_state : GameEngineState
+    + strategy_type : std::string
+    + strategy_progress : int
+}
+
+class SaveManager <<static utility>> {
+    + {static} Save(save : const GameSave&, filename : const std::string&) : void
+    + {static} Load(filename : const std::string&) : GameSave
+}
+
+class GameEngineState {
+    + field : FieldState
+    + robots : std::vector<RobotState>
+    + current_move : int
+}
+
+class FieldState {
+    + width : int
+    + height : int
+    + grid : std::vector<std::vector<CellState>>
+}
+
+class CellState {
+    + terrain : int
+    + visible : bool
+    + statuses : std::vector<CellStatusState>
+}
+
+class CellStatusState {
+    + name : std::string
+    + value : int
+}
+
+class RobotState {
+    + name : std::string
+    + type : int
+    + hp : int
+    + max_hp : int
+    + attack_power : int
+    + speed : int
+    + max_speed : int
+    + energy : int
+    + max_energy : int
+    + exp : int
+    + exp_for_next_rank : int
+    + rank : int
+    + x : int
+    + y : int
+    + abilities : std::vector<AbilityState>
+    + statuses : std::vector<StatusState>
+}
+
+class AbilityState {
+    + name : std::string
+    + level : int
+}
+
+class StatusState {
+    + name : std::string
+    + value : int
+}
+
+SaveManager ..> GameSave : serializes / deserializes
+GameSave *-- GameEngineState
+GameEngineState *-- FieldState
+GameEngineState *-- RobotState
+FieldState *-- CellState
+CellState *-- CellStatusState
+RobotState *-- AbilityState
+RobotState *-- StatusState
+GameEngine ..> GameEngineState : GetState / RestoreState
+
+' =========================
+' Поле
+' =========================
+
+class Field {
+    - width : int
+    - height : int
+    - grid : std::vector<std::vector<Cell>>
+    --
+    + Field(width : int, height : int)
+    + GetWidth() : int
+    + GetHeight() : int
+    + GetCell(x : int, y : int) : Cell&
+    + IsWalkable(x : int, y : int) : bool
+    + ClearVisibility() : void
+    + GetState() : FieldState
+    + RestoreState(state : const FieldState&) : void
+}
+
 class Cell {
     - terrain : Terrain
     - visible : bool
     - robot : Robot*
     - cell_statuses : std::vector<std::shared_ptr<IStatus>>
-    __
+    --
     + Cell(terrain : Terrain)
     + GetTerrain() : Terrain
     + IsWalkable() : bool
@@ -24,26 +241,22 @@ class Cell {
     + TransferRandomStatusToRobot(target_robot : Robot*) : void
 }
 
-enum "Cell::Terrain" as CellTerrain <<enumeration>> {
+enum "Cell::Terrain" as CellTerrain {
     Floor
     Wall
     Swamp
 }
 
-class Field {
-    - width : int
-    - height : int
-    - grid : std::vector<std::vector<Cell>>
-    __
-    + Field(width : int, height : int)
-    + GetWidth() : int
-    + GetHeight() : int
-    + GetCell(x : int, y : int) : Cell&
-    + IsWalkable(x : int, y : int) : bool
-    + ClearVisibility() : void
-}
+Field *-- Cell : contains
+Cell --> Robot : holds non-owning pointer
+Cell o-- IStatus : contains status effects
+Field ..> FieldState : state conversion
+Cell ..> CellStatusState : state conversion
 
-' Сущности
+' =========================
+' Роботы, способности, статусы
+' =========================
+
 class Robot {
     - name : std::string
     - type : Type
@@ -61,7 +274,7 @@ class Robot {
     - statuses : std::vector<std::shared_ptr<IStatus>>
     + x : int
     + y : int
-    __
+    --
     + Robot(name : std::string, type : Type, hp : int, attack : int, energy : int, speed : int)
     + GetName() : std::string
     + GetType() : Type
@@ -91,18 +304,18 @@ class Robot {
     + CanUseAbilities() : bool
     + TakeDamage(damage : int) : void
     + GetStatuses() : const std::vector<std::shared_ptr<IStatus>>&
+    + GetState() : RobotState
+    + RestoreState(state : const RobotState&) : void
     - CheckRankUp() : bool
 }
 
-enum "Robot::Type" as RobotType <<enumeration>> {
+enum "Robot::Type" as RobotType {
     Player
     Friend
     Enemy
 }
 
-' Полиморфная система способностей
 interface IAbility {
-    + {abstract} ~IAbility()
     + {abstract} GetName() : std::string
     + {abstract} GetEnergyCost() : int
     + {abstract} Use(user : Robot*, field : Field&, target_x : int, target_y : int) : bool
@@ -110,110 +323,50 @@ interface IAbility {
     + {abstract} GetLevel() : int
 }
 
-class AreaAttackAbility {
-    - level : int
-    + GetName() : std::string
-    + GetEnergyCost() : int
-    + GetLevel() : int
-    + Upgrade() : void
-    + Use(user : Robot*, field : Field&, tx : int, ty : int) : bool
-}
+class AreaAttackAbility
+class RangedAttackAbility
+class HealAbility
+class TeleportAbility
 
-class RangedAttackAbility {
-    - level : int
-    + GetName() : std::string
-    + GetEnergyCost() : int
-    + GetLevel() : int
-    + Upgrade() : void
-    + Use(user : Robot*, field : Field&, tx : int, ty : int) : bool
-}
+IAbility <|.. AreaAttackAbility
+IAbility <|.. RangedAttackAbility
+IAbility <|.. HealAbility
+IAbility <|.. TeleportAbility
+Robot *-- IAbility : owns
 
-class HealAbility {
-    - level : int
-    + GetName() : std::string
-    + GetEnergyCost() : int
-    + GetLevel() : int
-    + Upgrade() : void
-    + Use(user : Robot*, field : Field&, tx : int, ty : int) : bool
-}
-
-class TeleportAbility {
-    - level : int
-    + GetName() : std::string
-    + GetEnergyCost() : int
-    + GetLevel() : int
-    + Upgrade() : void
-    + Use(user : Robot*, field : Field&, tx : int, ty : int) : bool
-}
-
-IAbility <|-- AreaAttackAbility
-IAbility <|-- RangedAttackAbility
-IAbility <|-- HealAbility
-IAbility <|-- TeleportAbility
-
-' Полиморфная система статус-эффектов
 interface IStatus {
-    + {abstract} ~IStatus()
     + {abstract} GetName() : std::string
     + {abstract} GetValue() : int
     + {abstract} IsExpired() : bool
     + {abstract} Stack(other : IStatus*) : void
-    + virtual OnTurnStart(robot : Robot*) : void
-    + virtual OnTurnEnd(robot : Robot*) : void
-    + virtual CanMove() : bool
-    + virtual CanUseAbilities() : bool
-    + virtual ProcessIncomingDamage(damage : int) : int
-    + virtual OnAbilityAttempt() : void
-}
-
-class SlowStatus {
-    - duration : int
-    + GetName() : std::string
-    + GetValue() : int
-    + IsExpired() : bool
-    + CanMove() : bool
-    + Stack(other : IStatus*) : void
+    + OnTurnStart(robot : Robot*) : void
     + OnTurnEnd(robot : Robot*) : void
-}
-
-class OverloadStatus {
-    - expired : bool
-    + GetName() : std::string
-    + GetValue() : int
-    + IsExpired() : bool
+    + CanMove() : bool
     + CanUseAbilities() : bool
-    + Stack(other : IStatus*) : void
+    + ProcessIncomingDamage(damage : int) : int
     + OnAbilityAttempt() : void
 }
 
-class BurnStatus {
-    - duration : int
-    - damage_per_turn : int
-    + BurnStatus(initial_duration : int)
-    + GetName() : std::string
-    + GetValue() : int
-    + IsExpired() : bool
-    + Stack(other : IStatus*) : void
-    + OnTurnStart(robot : Robot*) : void
-}
+class SlowStatus
+class OverloadStatus
+class BurnStatus
+class ShieldStatus
 
-class ShieldStatus {
-    - shield_points : int
-    + ShieldStatus(points : int)
-    + GetName() : std::string
-    + GetValue() : int
-    + IsExpired() : bool
-    + Stack(other : IStatus*) : void
-    + ProcessIncomingDamage(damage : int) : int
-}
+IStatus <|.. SlowStatus
+IStatus <|.. OverloadStatus
+IStatus <|.. BurnStatus
+IStatus <|.. ShieldStatus
+Robot *-- IStatus : owns
 
-IStatus <|-- SlowStatus
-IStatus <|-- OverloadStatus
-IStatus <|-- BurnStatus
-IStatus <|-- ShieldStatus
+Robot --> RobotType
+Cell --> CellTerrain
+Robot ..> RobotState : state conversion
 
-' Ввод
-struct Command {
+' =========================
+' Ввод, отображение, конфигурация
+' =========================
+
+class Command {
     + type : Type
     + dx : int
     + dy : int
@@ -221,53 +374,34 @@ struct Command {
     + mode_index : int
 }
 
-enum "Command::Type" as CommandType <<enumeration>> {
+enum "Command::Type" as CommandType {
     None
     Move
     Wait
     Quit
     UseAbility
     ToggleMode
+    Save
+    Load
 }
 
-class InputHandler <<static utility>> {
-    + {static} ReadFromKeyboard() : Command
+class InputHandler {
+    - controls : ControlsConfig
+    + InputHandler(config_path : const std::string&)
+    + ReadFromKeyboard() : Command
 }
 
-' Движок
-class GameEngine {
-    - robots : std::vector<std::shared_ptr<Robot>>
-    - player_ptr : std::shared_ptr<Robot>
-    - last_player_rank : int
-    - current_move : int
-    + field : Field
-    __
-    + GameEngine(width : int, height : int)
-    + SpawnRobot(robot : std::shared_ptr<Robot>, x : int, y : int) : void
-    + MoveRobot(from_x : int, from_y : int, dx : int, dy : int) : bool
-    + UpdateVisibility() : void
-    + SelectTargetCoordinate() : std::pair<int, int>
-    + Step() : bool
-    + Run() : void
-    - HandlePlayerTurn(cmd : Command) : bool
-    - MovePlayer(dx : int, dy : int) : void
-    - HandleEnemiesTurn() : void
-    - CleanDeadRobots() : void
-    - ShowMessage(message : const std::string&) : void
+class ControlsConfig {
+    - key_bindings : std::unordered_map<int, Command>
+    - SetDefaultControls() : void
+    - {static} ParseKey(key : const std::string&) : int
+    + ControlsConfig()
+    + LoadFromFile(file_path : const std::string&) : bool
+    + GetCommand(key : int) : Command
 }
 
-' Менеджер загрузки
-class LevelLoader {
-    - {static} ShowAbilitySelectionMenu() : std::shared_ptr<IAbility>
-    - {static} GenerateRandomStatusesForCell(cell : Cell&) : void
-    __
-    + {static} Load(engine : GameEngine&, level : const std::vector<std::string>&) : void
-}
-
-' Визуализация 
 class Visualizer <<static utility>> {
     - {static} current_render_mode : RenderMode
-    __
     + {static} InitScreen() : void
     + {static} Shutdown() : void
     + {static} Draw(field : Field&) : void
@@ -277,63 +411,26 @@ class Visualizer <<static utility>> {
     + {static} SetRenderMode(mode : RenderMode) : void
 }
 
-enum "Visualizer::RenderMode" as RenderMode <<enumeration>> {
+enum "Visualizer::RenderMode" as RenderMode {
     Normal
     HighlightEnemies
     HighlightWalls
     HighlightTraps
 }
 
-' Конфиг 
-class Config <<utility>> {
-    + {static} AttackCost : constexpr int
-    + {static} HealCost : constexpr int
-    + {static} HealAmount : constexpr int
-    + {static} VisibilityRadius : constexpr int
-    + {static} EnergyPerTurn : constexpr int
-    + {static} EnergyPerWait : constexpr int
-    + {static} PlayerHp : constexpr int
-    + {static} PlayerAttack : constexpr int
-    + {static} PlayerEnergy : constexpr int
-    + {static} PlayerSpeed : constexpr int
-    + {static} FriendHp : constexpr int
-    + {static} FriendAttack : constexpr int
-    + {static} FriendEnergy : constexpr int
-    + {static} FriendSpeed : constexpr int
-    + {static} EnemyHp : constexpr int
-    + {static} EnemyAttack : constexpr int
-    + {static} EnemyEnergy : constexpr int
-    + {static} EnemySpeed : constexpr int
-    + {static} AreaAttackEnergyCost : constexpr int
-    + {static} RangedAttackEnergyCost : constexpr int
-    + {static} SelfHealEnergyCost : constexpr int
-    + {static} TeleportEnergyCost : constexpr int
-    + {static} AreaAttackDamage : constexpr int
-    + {static} RangedAttackDamage : constexpr int
-    + {static} SelfHealAmount : constexpr int
-}
+class Config <<utility>>
 
-' Отношения 
-GameEngine *-- Field          : owns
-GameEngine o-- Robot          : manages
-Field      *-- Cell           : contains
-Cell       --> Robot          : holds ptr
-Robot      --> RobotType      : uses
-Cell       --> CellTerrain    : uses
-Visualizer --> RenderMode     : uses
+GameEngine *-- InputHandler : owns
+InputHandler *-- ControlsConfig : owns
+InputHandler ..> Command : returns
+Command --> CommandType
+GameEngine ..> Command : uses
+GameEngine ..> Visualizer
+Visualizer --> RenderMode
+Visualizer ..> Field : renders
+Visualizer ..> Robot : renders
+LevelLoader ..> Config : uses
+GameEngine ..> Config : uses
+Robot ..> Config : uses
 
-Robot      *-- IAbility       : owns ptr
-Robot      *-- IStatus        : owns ptr
-Cell       o-- IStatus        : traps contain
-
-GameEngine ..> Config         : uses
-GameEngine ..> Visualizer     : uses
-GameEngine ..> InputHandler   : uses
-GameEngine ..> Command        : uses
-
-LevelLoader ..> GameEngine    : initialize field
-LevelLoader ..> Config        : uses
-InputHandler ..> Command      : produces
-Command      --> CommandType  : uses
-Robot        ..> Config       : uses
 @enduml
