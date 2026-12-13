@@ -44,6 +44,9 @@ add_executable(robogame_tests
         tests/test_gameengine.cpp
         tests/test_statuses.cpp
         tests/test_abilities.cpp
+        tests/test_input.cpp
+        tests/test_save.cpp
+        tests/test_levels.cpp
 )
 target_link_libraries(robogame_tests PRIVATE robogame_core GTest::gtest_main)
 include(GoogleTest)
